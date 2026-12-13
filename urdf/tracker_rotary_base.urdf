@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<robot name="tracker">
+    
+
+    <material name="white">
+        <color rgba="1 1 1 1" />
+    </material>
+
+    <material name="blue">
+        <color rgba="0 0 0.5 1" />
+    </material>
+
+    <material name="gray">
+        <color rgba="0.5 0.5 0.5 1" />
+    </material>
+
+    <material name="orange">
+        <color rgba="0.8 0.5 0 1" />
+    </material>
+
+    <link name="base_footprint">
+    </link>
+
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.163 0.15 0.01" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="white" />
+        </visual>
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0 0 0.005" rpy="0 0 0" />
+    </joint>
+
+    <link name="servo_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ultrasonic_tracker_description/meshes/parts/Servo-SG90.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+    </link>
+
+    <joint name="base_to_servo_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="servo_link" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+
+    <link name="servo_arm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ultrasonic_tracker_description/meshes/parts/SG90-1-arm-horn.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <origin xyz="-0.027 0.0365 0.03" rpy="3.14 0 0" />
+            <material name="white" />
+        </visual>
+    </link>
+
+    <joint name="servo_to_arm_joint" type="revolute">
+        <parent link="servo_link" />
+        <child link="servo_arm_link" />
+        <!--origin xyz="-0.027 -0.0198 0" rpy="0 0 0" /-->
+        <origin xyz="0 0.0165 0.027" rpy="0 0 1.57" />
+        <limit lower="-1.57" upper="1.57" effort="100" velocity="100" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <link name="sensor_fixture_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ultrasonic_tracker_description/meshes/parts/ultrasonics holder.STL" scale="0.001 0.001 0.001" />
+            </geometry>
+            <origin xyz="0.021 0.0278 0" rpy="1.57 0 -1.57" />
+            <material name="orange" />
+        </visual>
+    </link>
+
+    <joint name="servo_arm_to_sensor_fixture_joint" type="fixed">
+        <parent link="servo_arm_link" />
+        <child link="sensor_fixture_link" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+
+
+    <link name="sensor_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ultrasonic_tracker_description/meshes/sensor/HCSR_04.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <origin xyz="0 0.0095 -0.012" rpy="0 0 1.57" />
+            <material name="blue" />
+        </visual>
+    </link>
+
+    <joint name="sensor_joint" type="fixed">
+        <parent link="sensor_fixture_link" />
+        <child link="sensor_link" />
+        <origin xyz="0 0 0.0" rpy="0 0 0" />
+    </joint>
+
+    <link name="ultrasonic_emitter_frame" />
+
+    <joint name="sensor_to_emitter" type="fixed">
+        <parent link="sensor_link" />
+        <child link="ultrasonic_emitter_frame" />
+        <origin xyz="-0.01 0 0.032" rpy="0 0 3.14" />
+    </joint>
+
+</robot>

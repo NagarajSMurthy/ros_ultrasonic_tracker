@@ -1,0 +1,11 @@
+<launch>
+    <!--let name="urdf_path" value="$(find-pkg-share ultrasonic_tracker_description)/urdf/tracker_base.urdf" />
+     <arg name="rviz_config" default="$(find-pkg-share ultrasonic_tracker_description)/rviz/ultrasonic_fixed_tracker.rviz" /-->
+    
+    <param name="robot_description" textfile="$(find ultrasonic_tracker_description)/urdf/tracker_base.urdf" />
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find ultrasonic_tracker_description)/rviz/tracker_config.rviz" output="screen" />
+
+</launch>
